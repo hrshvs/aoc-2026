@@ -5,3 +5,13 @@ python = "3.13"
 [env]
 _.file = ".env"
 _.python.venv = { path = ".venv", create = true }
+
+[tasks.init]
+description = "Create directory, touch files, and fetch input: mise run init DD"
+run = """
+DAY="${1:-$(date +%d)}"
+mkdir -p "day$DAY"
+touch "day$DAY/input.txt" "day$DAY/solution.py"
+curl -fsSL -b "session=$AOC_SESSION" -A "$UA" "https://adventofcode.com/2026/day/$((DAY))/input" -o "day$DAY/input.txt"
+echo 'Files created and Input fetched.'
+"""
