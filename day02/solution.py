@@ -37,7 +37,6 @@ max_possible_dist = num_waypoints * 6       # considering all are 'r'
 last_wp = 'r'
 for color in intmap:
     if color in program:
-        print(color)
         max_possible_dist += intmap[last_wp] - intmap[color]
         last_wp = color
 
