@@ -16,11 +16,9 @@ for i in range(length):     # iterating through each row
         vertH = forest[i].find('#', j+1)
         while vertH != -1 and i + vertH - j < length:   # iterating over trees after jth position in ith row
 
-            try:    # checking if there exist trees corresponding to (i, j) and (i, vertH)
-                if forest[i + vertH - j][j] == '#' and forest[i + vertH - j][vertH] == '#':
-                    count += 1
-            except IndexError:
-                break
+            # checking if there exist trees corresponding to (i, j) and (i, vertH)
+            if forest[i + vertH - j][j] == '#' and forest[i + vertH - j][vertH] == '#':
+                count += 1
 
             vertH = forest[i].find('#', vertH+1)
 
@@ -31,11 +29,10 @@ for i in range(length):     # iterating through each row
             vertR = forest[subi].find('#', j+1)
 
             while vertR != -1 and subi + vertR - j < length:    # iterating over next (length - subi) elements of subi row
-                try:    # checking if there exist trees corresponding to (i, j) and (subi, vertR)
-                    if forest[subi + vertR - j][vertR - subi + i] == '#' and forest[vertR - j + i][j - subi + i] == '#':
-                        rotcount += 1
-                except IndexError:
-                    break
+
+                # checking if there exist trees corresponding to (i, j) and (subi, vertR)
+                if forest[subi + vertR - j][vertR - subi + i] == '#' and forest[vertR - j + i][j - subi + i] == '#':
+                    rotcount += 1
 
                 vertR = forest[subi].find('#', vertR+1)
 
