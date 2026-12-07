@@ -13,5 +13,4 @@ DAY="${1:-$(date +%d)}"
 mkdir -p "day$DAY"
 touch "day$DAY/input.txt" "day$DAY/solution.py"
 curl -fsSL -b "session=$AOC_SESSION" -A "$UA" "https://adventofcode.com/2026/day/$((DAY))/input" -o "day$DAY/input.txt"
-echo 'Files created and Input fetched.'
 """
